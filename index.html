@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ali Muddassar — Software Developer</title>
+<meta name="description" content="Ali Muddassar builds Android, desktop, and web apps plus AI projects — modern, fully responsive, and ready to use. Available for freelance & contract work." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232440d9'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="Ali Muddassar — Software Developer" />
+<meta property="og:description" content="Android, desktop & web apps, plus AI projects. Modern, responsive, ready to use." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f6f7f9;
+    --card: #ffffff;
+    --ink: #14171c;
+    --ink-soft: #5a626e;
+    --line: #d8dde4;
+    --line-strong: #b9c1cd;
+    --blue: #2440d9;
+    --blue-soft: #eef0fc;
+    --amber: #d9711a;
+    --display: "Space Grotesk", sans-serif;
+    --body: "IBM Plex Sans", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+    --max: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    background-color: var(--paper);
+    /* signature: faint engineering grid paper */
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-position: -1px -1px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--blue); color: #fff; }
+
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: rgba(246,247,249,0.85);
+    backdrop-filter: blur(8px);
+  }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; max-width: var(--max); margin: 0 auto; padding: 0 24px;
+  }
+  .logo {
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500;
+  }
+  .logo span { color: var(--blue); }
+  nav { display: flex; gap: 22px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; }
+  nav a { color: var(--ink-soft); transition: color 0.18s; }
+  nav a:hover { color: var(--ink); }
+  .nav-toggle { display: none; }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding: 92px 0 72px; }
+  .corner {
+    position: absolute; width: 16px; height: 16px;
+    border-color: var(--line-strong); pointer-events: none;
+  }
+  .corner.tl { top: 24px; left: 24px; border-top: 1.5px solid; border-left: 1.5px solid; }
+  .corner.tr { top: 24px; right: 24px; border-top: 1.5px solid; border-right: 1.5px solid; }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+    line-height: 1.02; letter-spacing: -0.02em; max-width: 14ch;
+  }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero .lede {
+    margin-top: 26px; max-width: 52ch; font-size: 1.08rem; color: var(--ink-soft);
+  }
+
+  .spec {
+    margin-top: 44px; display: grid; gap: 0;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line); background: var(--card);
+  }
+  .spec div { padding: 16px 18px; border-right: 1px solid var(--line); }
+  .spec div:last-child { border-right: none; }
+  .spec dt {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .spec dd { font-family: var(--body); font-size: 14px; font-weight: 500; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-right: 7px; vertical-align: middle; }
+
+  /* ---------- CAPABILITIES ---------- */
+  .caps { border-top: 1px solid var(--line); background: var(--card); }
+  .caps-inner { padding: 30px 0 26px; }
+  .caps-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft); margin-bottom: 18px;
+  }
+  .caps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .caps-grid > div {
+    border-left: 2px solid var(--blue); padding-left: 14px;
+  }
+  .caps-grid h3 { font-family: var(--display); font-weight: 500; font-size: 1.12rem; }
+  .caps-grid small {
+    display: block; margin-top: 4px;
+    font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
+  }
+  .caps-note {
+    margin-top: 22px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft);
+  }
+  .caps-note b { color: var(--amber); font-weight: 500; }
+  @media (max-width: 720px) {
+    .caps-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+  }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .sec { padding: 66px 0; border-top: 1px solid var(--line); }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 14px; margin-bottom: 38px;
+  }
+  .sec-num { font-family: var(--mono); font-size: 13px; color: var(--blue); }
+  .sec-title {
+    font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em;
+  }
+  .sec-rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
+
+  /* ---------- PROJECTS ---------- */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    padding: 22px 22px 20px; position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--blue); transform: translateY(-3px); }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .card-idx { font-family: var(--mono); font-size: 12px; color: var(--blue); }
+  .card-cat {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-soft);
+    border: 1px solid var(--line-strong); padding: 3px 8px; border-radius: 2px;
+  }
+  .card h3 { font-family: var(--display); font-weight: 500; font-size: 1.3rem; margin-bottom: 4px; }
+  .card .role { font-family: var(--mono); font-size: 11.5px; color: var(--amber); margin-bottom: 12px; }
+  .card p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 16px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span {
+    font-family: var(--mono); font-size: 11px; color: var(--ink);
+    background: var(--blue-soft); padding: 3px 8px; border-radius: 2px;
+  }
+  .card-link {
+    display: inline-block; margin-top: 14px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--blue);
+    border-bottom: 1px solid transparent; transition: border-color 0.18s;
+  }
+  .card-link:hover { border-color: var(--blue); }
+  /* project cover (placeholder until a real screenshot is added) */
+  .card-cover {
+    margin: -22px -22px 16px; aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--blue-soft);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 18px 18px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 0 14px;
+  }
+  .card-cover span {
+    font-family: var(--display); font-weight: 700; font-size: 1.5rem;
+    color: var(--blue); opacity: 0.6; letter-spacing: -0.02em; text-align: center;
+  }
+  .card-cover small {
+    position: absolute; top: 8px; left: 11px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  /* use this for a real screenshot: <img class="card-shot" src="..." alt="..."> */
+  .card-shot {
+    margin: -22px -22px 16px; width: calc(100% + 44px); aspect-ratio: 16 / 10;
+    object-fit: cover; display: block; border-bottom: 1px solid var(--line);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); background: var(--card); }
+  .skills > div { padding: 22px 20px; border-right: 1px solid var(--line); }
+  .skills > div:last-child { border-right: none; }
+  .skills h4 {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 14px;
+  }
+  .skills ul { list-style: none; }
+  .skills li { font-size: 0.92rem; padding: 5px 0; border-bottom: 1px dotted var(--line); }
+  .skills li:last-child { border-bottom: none; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
+  .about p { font-size: 1.05rem; margin-bottom: 16px; }
+  .facts { border: 1px solid var(--line); background: var(--card); }
+  .facts div { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+  .facts div:last-child { border-bottom: none; }
+  .facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .facts dd { font-size: 14px; font-weight: 500; text-align: right; }
+
+  /* ---------- CONTACT ---------- */
+  .contact { text-align: center; }
+  .contact .big {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 22px;
+  }
+  .contact .big a { color: var(--blue); border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+  .contact .big a:hover { border-color: var(--blue); }
+  .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .links a {
+    font-family: var(--mono); font-size: 13px; padding: 10px 18px;
+    border: 1px solid var(--line-strong); border-radius: 2px; transition: all 0.2s;
+  }
+  .links a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 26px 0;
+    font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- ADMIN PANEL ---------- */
+  .admin-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15,18,25,0.55); backdrop-filter: blur(4px);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 40px 16px; overflow-y: auto;
+  }
+  .admin-overlay.show { display: flex; }
+  .admin-box {
+    background: var(--card); border: 1px solid var(--line-strong);
+    width: 100%; max-width: 520px; padding: 26px; border-radius: 4px;
+  }
+  .admin-box h3 { font-family: var(--display); font-size: 1.3rem; margin-bottom: 4px; }
+  .admin-box label {
+    display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-soft); margin: 13px 0 5px;
+  }
+  .admin-box input, .admin-box textarea, .admin-box select {
+    width: 100%; font-family: var(--body); font-size: 14px; padding: 9px 11px;
+    border: 1px solid var(--line-strong); border-radius: 3px;
+    background: var(--paper); color: var(--ink);
+  }
+  .admin-box textarea { min-height: 64px; resize: vertical; }
+  .admin-btn {
+    margin-top: 16px; margin-right: 8px; font-family: var(--mono); font-size: 13px;
+    padding: 10px 18px; background: var(--blue); color: #fff;
+    border: none; border-radius: 3px; cursor: pointer;
+  }
+  .admin-btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+  .admin-close { float: right; cursor: pointer; font-family: var(--mono); color: var(--ink-soft); border: none; background: none; font-size: 18px; }
+  .admin-list { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .admin-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px dotted var(--line); font-size: 14px; }
+  .admin-row button { font-family: var(--mono); font-size: 11px; color: #c0392b; background: none; border: none; cursor: pointer; }
+  .admin-row .edit-btn { color: var(--blue); margin-right: 10px; }
+  .admin-msg { font-family: var(--mono); font-size: 12px; margin-top: 12px; color: var(--ink-soft); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 720px) {
+    .spec { grid-template-columns: 1fr 1fr; }
+    .spec div:nth-child(2) { border-right: none; }
+    .spec div:nth-child(1), .spec div:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .grid { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .skills > div:nth-child(2) { border-right: none; }
+    .skills > div:nth-child(1), .skills > div:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    nav { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">ALI MUDDASSAR<span>.</span></div>
+    <nav>
+      <a href="#services">services</a>
+      <a href="#work">work</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <div class="wrap">
+      <div class="eyebrow">Software Developer · Available for freelance &amp; contract work</div>
+      <h1>I build software that <em>works</em> for your business.</h1>
+      <p class="lede">I design and develop Android, desktop, and web apps — plus AI and data projects — for businesses and individuals. Modern, reliable, fully responsive, and delivered ready to use.</p>
+
+      <dl class="spec">
+        <div>
+          <dt>Status</dt>
+          <dd><span class="dot"></span>Available</dd>
+        </div>
+        <div>
+          <dt>Services</dt>
+          <dd>Apps · Web · AI</dd>
+        </div>
+        <div>
+          <dt>Work type</dt>
+          <dd>Freelance / Contract</dd>
+        </div>
+        <div>
+          <dt>Reply time</dt>
+          <dd>Within 24 hrs</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Services</h2>
+        <span class="sec-rule"></span>
+      </div>
+
+      <div class="grid">
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-idx">SRV_01</span><span class="card-cat">Mobile</span></div>
+          <h3>Android App Development</h3>
+          <div class="role">Flutter · Play Store ready</div>
+          <p>Business tools, inventory and POS systems, customer-facing apps — built with a native feel in Flutter and ready to publish.</p>
+          <a class="card-link" href="#contact">Get a quote ↗</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-idx">SRV_02</span><span class="card-cat">Desktop</span></div>
+          <h3>Desktop Applications</h3>
+          <div class="role">Flutter · Windows / Linux</div>
+          <p>Cross-platform desktop software — management dashboards, offline-first tools, and point-of-sale systems for shops and offices.</p>
+          <a class="card-link" href="#contact">Get a quote ↗</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-idx">SRV_03</span><span class="card-cat">Web</span></div>
+          <h3>Web Development</h3>
+          <div class="role">React · Node.js</div>
+          <p>Fast, modern websites and web apps — from landing pages to full dashboards with a real backend and database.</p>
+          <a class="card-link" href="#contact">Get a quote ↗</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-idx">SRV_04</span><span class="card-cat">AI / Data</span></div>
+          <h3>AI &amp; Data Solutions</h3>
+          <div class="role">Python · TensorFlow</div>
+          <p>Practical machine-learning and data work — image classification, prediction models, and clean data dashboards.</p>
+          <a class="card-link" href="#contact">Get a quote ↗</a>
+        </article>
+
+      </div>
+      <p class="caps-note" style="margin-top:26px;">Every project: <b>modern UI</b> · <b>fully responsive</b> · full source code handed over to you.</p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Selected Work</h2>
+        <span class="sec-rule"></span>
+      </div>
+
+      <div class="grid" id="projects-grid">
+        <p style="font-family:var(--mono); font-size:13px; color:var(--ink-soft);">Loading projects…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Toolkit</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="skills">
+        <div>
+          <h4>Languages</h4>
+          <ul><li>Python</li><li>JavaScript</li><li>Dart</li><li>SQL</li></ul>
+        </div>
+        <div>
+          <h4>Web &amp; Mobile</h4>
+          <ul><li>React</li><li>Node.js</li><li>Flutter</li><li>HTML / CSS</li></ul>
+        </div>
+        <div>
+          <h4>Data &amp; ML</h4>
+          <ul><li>Pandas · NumPy</li><li>Matplotlib · Seaborn</li><li>TensorFlow</li><li>Jupyter</li></ul>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul><li>Git &amp; GitHub</li><li>VS Code</li><li>Linux (Fedora)</li><li>SQLite</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Why work with me</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="about-grid">
+        <div class="about">
+          <p>I build software that businesses actually use day to day. Every project starts with your real problem — a shop that needs a manager, devices that need to share files — and ends with a working product that quietly does the job.</p>
+          <p>You get clean, modern work across mobile, desktop, web, and AI. I keep you updated through the build, hand over the full source code, and make sure it runs exactly the way you need.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Delivery</dt><dd>Modern &amp; responsive</dd></div>
+          <div><dt>Source code</dt><dd>Yours to keep</dd></div>
+          <div><dt>Updates</dt><dd>Regular check-ins</dd></div>
+          <div><dt>I speak</dt><dd>Urdu · English</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Contact</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <p style="font-family:var(--mono); font-size:13px; color:var(--ink-soft); margin-bottom:18px;">Have a project in mind? Available for freelance &amp; contract work — I reply within 24 hours.</p>
+      <p class="big">Let's build something —<br /><a href="mailto:alimuddassar523@gmail.com">alimuddassar523@gmail.com</a></p>
+      <div class="links">
+        <a href="https://github.com/Ali-Muddassar" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/ali-muddassar-17466a3b7" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:alimuddassar523@gmail.com">Email ↗</a>
+        <a href="mailto:muddassarali523@gmail.com">Alt email ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ADMIN PANEL (visit your-site.com/#admin to open) -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <button class="admin-close" id="adminClose" aria-label="Close">✕</button>
+
+    <!-- LOGIN VIEW -->
+    <div id="loginView">
+      <h3>Admin Login</h3>
+      <p class="admin-msg" style="margin-top:6px;">Sirf aap log in kar sakte ho. Visitors ye nahi dekhte.</p>
+      <label for="admEmail">Email</label>
+      <input type="email" id="admEmail" autocomplete="username" />
+      <label for="admPass">Password</label>
+      <input type="password" id="admPass" autocomplete="current-password" />
+      <button class="admin-btn" id="loginBtn">Log in</button>
+      <p class="admin-msg" id="loginMsg"></p>
+    </div>
+
+    <!-- PANEL VIEW -->
+    <div id="panelView" style="display:none;">
+      <h3 id="formTitle">Add a Project</h3>
+      <input type="hidden" id="editingId" value="" />
+      <label for="pName">Name *</label>
+      <input id="pName" />
+      <label for="pCat">Category</label>
+      <input id="pCat" placeholder="Mobile / Web / AI / Desktop" />
+      <label for="pRole">Role / subtitle</label>
+      <input id="pRole" placeholder="Solo project" />
+      <label for="pDesc">Description</label>
+      <textarea id="pDesc" placeholder="Ye kya karta hai, 1-2 line."></textarea>
+      <label for="pStack">Stack (comma separated)</label>
+      <input id="pStack" placeholder="React, Node.js" />
+      <label for="pGithub">GitHub URL (optional)</label>
+      <input id="pGithub" placeholder="https://github.com/..." />
+      <label for="pLive">Live demo URL (optional)</label>
+      <input id="pLive" placeholder="https://..." />
+      <label for="pImage">Screenshot (optional)</label>
+      <input type="file" id="pImage" accept="image/*" />
+      <div>
+        <button class="admin-btn" id="addBtn">Add project</button>
+        <button class="admin-btn ghost" id="cancelEditBtn" style="display:none;">Cancel</button>
+        <button class="admin-btn ghost" id="logoutBtn">Log out</button>
+      </div>
+      <p class="admin-msg" id="panelMsg"></p>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; width:100%;">
+    <span>© <span id="year"></span> Ali Muddassar</span>
+    <span>Available for freelance &amp; contract work</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+
+<!-- Supabase client library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* ============================================================
+   SUPABASE CONFIG  —  yahan apni 2 values daalein (Setup guide dekho)
+   ============================================================ */
+const SUPABASE_URL = "https://aexigwzlenowkelrgqya.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_5aPoAcIZ1LPY2kXdlrfh0A_GYGd_Sz4";
+/* ============================================================ */
+
+// shown until Supabase is configured / if it has no rows yet
+const fallbackProjects = [
+  { name: "Phono", category: "Mobile", role: "Solo · Flutter Android app",
+    description: "Phone-shop management app built for a real business (Mobile Hub Dadu). Inventory, customer management, date-range exports, and automatic Google Drive backup.",
+    stack: ["Flutter","Dart","SQLite","Drive API"] },
+  { name: "Plant Guardian", category: "Deep Learning", role: "Plant disease detector · web app",
+    description: "Upload a leaf photo and it predicts common diseases in rice, pepper, potato, and tomato crops — with a confidence score and treatment guidance.",
+    stack: ["Python","TensorFlow","CNN","Flask"],
+    github_url: "https://github.com/Ali-Muddassar/Plant-Guardian-Plant-Disease-Detector" },
+  { name: "WiFi Transfer", category: "Web Tool", role: "Local file sharing · presented at university",
+    description: "Send files between devices on the same network straight from the browser — no cloud, no cables.",
+    stack: ["React","Node.js","JavaScript"],
+    github_url: "https://github.com/Ali-Muddassar/wifi-transfer" },
+  { name: "Password Generator", category: "Python", role: "Mini CLI project",
+    description: "Generates strong random passwords to a user-chosen length — a small, clean utility from early Python learning.",
+    stack: ["Python"],
+    github_url: "https://github.com/Ali-Muddassar/python-password-generator" }
+];
+
+const configured = SUPABASE_URL.indexOf("http") === 0 && SUPABASE_ANON_KEY.length > 20;
+let db = null;
+if (configured && window.supabase) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+function esc(s){ return (s == null ? "" : String(s)).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function val(id){ return document.getElementById(id).value.trim(); }
+
+function cardHTML(p, i){
+  const idx = String(i + 1).padStart(2, "0");
+  const cover = p.image_url
+    ? `<img class="card-shot" src="${esc(p.image_url)}" alt="${esc(p.name)} screenshot">`
+    : `<div class="card-cover"><small>Preview</small><span>${esc(p.name)}</span></div>`;
+  const stackArr = Array.isArray(p.stack) ? p.stack : (p.stack ? String(p.stack).split(",").map(s => s.trim()) : []);
+  const stack = stackArr.filter(Boolean).map(s => `<span>${esc(s)}</span>`).join("");
+  let links = "";
+  if (p.github_url) links += `<a class="card-link" href="${esc(p.github_url)}" target="_blank" rel="noopener">View on GitHub ↗</a>`;
+  if (p.live_url)   links += `<a class="card-link" href="${esc(p.live_url)}" target="_blank" rel="noopener" style="margin-left:14px;">Live Demo ↗</a>`;
+  return `<article class="card reveal in">
+    ${cover}
+    <div class="card-top"><span class="card-idx">PRJ_${idx}</span><span class="card-cat">${esc(p.category || "")}</span></div>
+    <h3>${esc(p.name)}</h3>
+    ${p.role ? `<div class="role">${esc(p.role)}</div>` : ""}
+    ${p.description ? `<p>${esc(p.description)}</p>` : ""}
+    <div class="stack">${stack}</div>
+    ${links}
+  </article>`;
+}
+
+async function loadProjects(){
+  const grid = document.getElementById("projects-grid");
+  let list = fallbackProjects;
+  if (db){
+    try {
+      const { data, error } = await db.from("projects").select("*")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: true });
+      if (!error && data && data.length) list = data;
+    } catch (e) { /* keep fallback */ }
+  }
+  grid.innerHTML = list.map(cardHTML).join("");
+}
+
+/* ---------- ADMIN ---------- */
+const overlay = document.getElementById("adminOverlay");
+function openAdmin(){ overlay.classList.add("show"); refreshAuthView(); }
+function closeAdmin(){ overlay.classList.remove("show"); if (location.hash === "#admin") history.replaceState(null, "", location.pathname); }
+document.getElementById("adminClose").onclick = closeAdmin;
+overlay.addEventListener("click", (e) => { if (e.target === overlay) closeAdmin(); });
+if (location.hash === "#admin") openAdmin();
+window.addEventListener("hashchange", () => { if (location.hash === "#admin") openAdmin(); });
+
+async function refreshAuthView(){
+  const loginView = document.getElementById("loginView");
+  const panelView = document.getElementById("panelView");
+  if (!db){
+    document.getElementById("loginMsg").textContent = "Supabase abhi configure nahi hua (SUPABASE_URL / KEY daalo).";
+    return;
+  }
+  const { data: { session } } = await db.auth.getSession();
+  loginView.style.display = session ? "none" : "block";
+  panelView.style.display = session ? "block" : "none";
+  if (session) renderAdminList();
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  if (!db) return;
+  const msg = document.getElementById("loginMsg");
+  msg.textContent = "Logging in…";
+  const { error } = await db.auth.signInWithPassword({ email: val("admEmail"), password: document.getElementById("admPass").value });
+  msg.textContent = error ? error.message : "";
+  if (!error) refreshAuthView();
+};
+
+document.getElementById("logoutBtn").onclick = async () => { await db.auth.signOut(); refreshAuthView(); };
+
+function clearForm(){
+  ["pName","pCat","pRole","pDesc","pStack","pGithub","pLive"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("pImage").value = "";
+  document.getElementById("editingId").value = "";
+  document.getElementById("formTitle").textContent = "Add a Project";
+  document.getElementById("addBtn").textContent = "Add project";
+  document.getElementById("cancelEditBtn").style.display = "none";
+  document.getElementById("panelMsg").textContent = "";
+}
+
+document.getElementById("cancelEditBtn").onclick = clearForm;
+
+document.getElementById("addBtn").onclick = async () => {
+  if (!db) return;
+  const msg = document.getElementById("panelMsg");
+  if (!val("pName")) { msg.textContent = "Name zaroori hai."; return; }
+  msg.textContent = "Saving…";
+
+  let image_url = null;
+  const file = document.getElementById("pImage").files[0];
+  if (file){
+    const path = `shot_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "")}`;
+    const up = await db.storage.from("screenshots").upload(path, file, { upsert: true });
+    if (up.error){ msg.textContent = "Image upload fail: " + up.error.message; return; }
+    image_url = db.storage.from("screenshots").getPublicUrl(path).data.publicUrl;
+  }
+
+  const stack = val("pStack").split(",").map(s => s.trim()).filter(Boolean);
+  const editingId = document.getElementById("editingId").value;
+
+  if (editingId) {
+    const updateData = {
+      name: val("pName"), category: val("pCat"), role: val("pRole"),
+      description: val("pDesc"), stack,
+      github_url: val("pGithub") || null, live_url: val("pLive") || null,
+    };
+    if (image_url) updateData.image_url = image_url;
+    const { error } = await db.from("projects").update(updateData).eq("id", editingId);
+    if (error){ msg.textContent = error.message; return; }
+    msg.textContent = "Updated ✓";
+  } else {
+    const { error } = await db.from("projects").insert({
+      name: val("pName"), category: val("pCat"), role: val("pRole"),
+      description: val("pDesc"), stack,
+      github_url: val("pGithub") || null, live_url: val("pLive") || null,
+      image_url, sort_order: Math.floor(Date.now() / 1000)
+    });
+    if (error){ msg.textContent = error.message; return; }
+    msg.textContent = "Added ✓";
+  }
+  clearForm();
+  loadProjects(); renderAdminList();
+};
+
+async function renderAdminList(){
+  if (!db) return;
+  const { data } = await db.from("projects").select("*").order("sort_order", { ascending: true });
+  const el = document.getElementById("adminList");
+  el.innerHTML = '<div style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft);margin-bottom:8px;">Existing projects</div>'
+    + (data || []).map(p => `
+      <div class="admin-row">
+        <span>${esc(p.name)}</span>
+        <span>
+          <button class="edit-btn" data-p='${JSON.stringify(p).replace(/'/g,"&#39;")}'>Edit</button>
+          <button class="del-btn" data-id="${p.id}">Delete</button>
+        </span>
+      </div>`).join("");
+
+  el.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => {
+    const p = JSON.parse(b.dataset.p.replace(/&#39;/g,"'"));
+    document.getElementById("editingId").value = p.id;
+    document.getElementById("pName").value = p.name || "";
+    document.getElementById("pCat").value = p.category || "";
+    document.getElementById("pRole").value = p.role || "";
+    document.getElementById("pDesc").value = p.description || "";
+    document.getElementById("pStack").value = Array.isArray(p.stack) ? p.stack.join(", ") : (p.stack || "");
+    document.getElementById("pGithub").value = p.github_url || "";
+    document.getElementById("pLive").value = p.live_url || "";
+    document.getElementById("formTitle").textContent = `Edit: ${p.name}`;
+    document.getElementById("addBtn").textContent = "Save changes";
+    document.getElementById("cancelEditBtn").style.display = "inline-block";
+    document.getElementById("panelMsg").textContent = "";
+    document.querySelector(".admin-box").scrollTop = 0;
+  });
+
+  el.querySelectorAll(".del-btn").forEach(b => b.onclick = async () => {
+    if (!confirm("Is project ko delete karein?")) return;
+    await db.from("projects").delete().eq("id", b.dataset.id);
+    if (document.getElementById("editingId").value === b.dataset.id) clearForm();
+    loadProjects(); renderAdminList();
+  });
+}
+
+loadProjects();
+</script>
+
+</body>
+</html>
